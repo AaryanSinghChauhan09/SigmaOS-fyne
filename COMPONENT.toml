@@ -1,0 +1,5 @@
+[component]
+name = "SigmaOS-fyne"
+version = "0.1.0"
+category = "platform"
+description = "Fyne Go material UI toolkit integration for SigmaOS"
