@@ -1,95 +1,65 @@
 #![forbid(unsafe_code)]
-//! Fyne Go material UI toolkit integration for SigmaOS
+//! Fyne cross-platform GUI toolkit library
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Component {
+    pub id: String,
+    pub name: String,
+    pub enabled: bool,
+    pub status: ComponentStatus,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum ComponentStatus {
+    Active,
+    Inactive,
+    Error(String),
+}
+
 #[derive(Debug, Error)]
 pub enum ComponentError {
-    #[error("entry not found: {0}")]
+    #[error("component not found: {0}")]
     NotFound(String),
-    #[error("invalid configuration: {0}")]
-    InvalidConfig(String),
-    #[error("duplicate entry: {0}")]
-    AlreadyExists(String),
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-pub enum EntryStatus {
-    Ready,
-    Running,
-    Stopped,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct ComponentEntry {
-    pub id: String,
-    pub label: String,
-    pub status: EntryStatus,
-    pub tags: Vec<String>,
-}
-
-impl ComponentEntry {
-    pub fn new(id: &str, label: &str) -> Result<Self, ComponentError> {
-        if id.trim().is_empty() {
-            return Err(ComponentError::InvalidConfig("id cannot be empty".into()));
-        }
-        Ok(Self {
-            id: id.into(),
-            label: label.into(),
-            status: EntryStatus::Ready,
-            tags: Vec::new(),
-        })
-    }
-
-    pub fn start(&mut self) {
-        self.status = EntryStatus::Running;
-    }
-
-    pub fn stop(&mut self) {
-        self.status = EntryStatus::Stopped;
-    }
-
-    pub fn add_tag(&mut self, tag: &str) {
-        if !tag.is_empty() {
-            self.tags.push(tag.into());
-        }
-    }
+    #[error("invalid component id: {0}")]
+    InvalidId(String),
+    #[error("duplicate component: {0}")]
+    Duplicate(String),
 }
 
 pub struct ComponentRegistry {
-    entries: Vec<ComponentEntry>,
+    components: Vec<Component>,
 }
 
 impl ComponentRegistry {
-    pub fn new() -> Self {
-        Self { entries: Vec::new() }
-    }
+    pub fn new() -> Self { Self { components: Vec::new() } }
 
-    pub fn register(&mut self, entry: ComponentEntry) -> Result<(), ComponentError> {
-        if self.entries.iter().any(|e| e.id == entry.id) {
-            return Err(ComponentError::AlreadyExists(entry.id));
+    pub fn register(&mut self, id: impl Into<String>, name: impl Into<String>) -> Result<(), ComponentError> {
+        let id = id.into();
+        if id.is_empty() { return Err(ComponentError::InvalidId(id)); }
+        if self.components.iter().any(|c| c.id == id) {
+            return Err(ComponentError::Duplicate(id));
         }
-        self.entries.push(entry);
+        self.components.push(Component { id, name: name.into(), enabled: true, status: ComponentStatus::Inactive });
         Ok(())
     }
 
-    pub fn get(&self, id: &str) -> Result<&ComponentEntry, ComponentError> {
-        self.entries
-            .iter()
-            .find(|e| e.id == id)
-            .ok_or_else(|| ComponentError::NotFound(id.into()))
+    pub fn get(&self, id: &str) -> Option<&Component> {
+        self.components.iter().find(|c| c.id == id)
     }
 
-    pub fn running_count(&self) -> usize {
-        self.entries.iter().filter(|e| e.status == EntryStatus::Running).count()
+    pub fn activate(&mut self, id: &str) -> Result<(), ComponentError> {
+        self.components.iter_mut()
+            .find(|c| c.id == id)
+            .map(|c| c.status = ComponentStatus::Active)
+            .ok_or_else(|| ComponentError::NotFound(id.to_string()))
     }
+
+    pub fn list(&self) -> &[Component] { &self.components }
 }
 
-impl Default for ComponentRegistry {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+impl Default for ComponentRegistry { fn default() -> Self { Self::new() } }
 
 #[cfg(test)]
 mod tests {
@@ -99,49 +69,44 @@ mod tests {
     fn test_register_and_get_aaa() {
         // Arrange
         let mut reg = ComponentRegistry::new();
-        let entry = ComponentEntry::new("item-1", "Primary Item").unwrap();
-
         // Act
-        reg.register(entry).unwrap();
-
+        reg.register("comp-1", "Component One").unwrap();
+        let c = reg.get("comp-1");
         // Assert
-        assert_eq!(reg.get("item-1").unwrap().label, "Primary Item");
+        assert!(c.is_some());
+        assert_eq!(c.unwrap().name, "Component One");
     }
 
     #[test]
-    fn test_status_lifecycle_aaa() {
+    fn test_activate_status_lifecycle_aaa() {
         // Arrange
         let mut reg = ComponentRegistry::new();
-        let mut entry = ComponentEntry::new("svc-1", "Service").unwrap();
-        entry.start();
-        reg.register(entry).unwrap();
-
+        reg.register("comp-2", "Component Two").unwrap();
         // Act
-        let running = reg.running_count();
-
+        reg.activate("comp-2").unwrap();
+        let c = reg.get("comp-2").unwrap();
         // Assert
-        assert_eq!(running, 1);
+        assert_eq!(c.status, ComponentStatus::Active);
     }
 
     #[test]
-    fn test_duplicate_entry_aaa() {
+    fn test_duplicate_registration_aaa() {
         // Arrange
         let mut reg = ComponentRegistry::new();
-        reg.register(ComponentEntry::new("dup", "First").unwrap()).unwrap();
-
+        reg.register("comp-3", "Component Three").unwrap();
         // Act
-        let res = reg.register(ComponentEntry::new("dup", "Second").unwrap());
-
+        let result = reg.register("comp-3", "Component Three Again");
         // Assert
-        assert!(matches!(res, Err(ComponentError::AlreadyExists(_))));
+        assert!(matches!(result, Err(ComponentError::Duplicate(_))));
     }
 
     #[test]
     fn test_invalid_empty_id_aaa() {
-        // Arrange / Act
-        let res = ComponentEntry::new("", "Invalid");
-
+        // Arrange
+        let mut reg = ComponentRegistry::new();
+        // Act
+        let result = reg.register("", "Empty");
         // Assert
-        assert!(matches!(res, Err(ComponentError::InvalidConfig(_))));
+        assert!(matches!(result, Err(ComponentError::InvalidId(_))));
     }
 }

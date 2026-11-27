@@ -1,12 +1,12 @@
 # SigmaOS-fyne
 
-**Fyne Go material UI toolkit integration for SigmaOS**
+**SigmaOS Fyne — Go-based cross-platform GUI toolkit**
 
 Part of [SigmaOS](https://github.com/AaryanSinghChauhan09/Sigma).
 
 ## Usage
 ```bash
-sigmaos-fyne --help
+fyne-gui --help
 ```
 
 ## License

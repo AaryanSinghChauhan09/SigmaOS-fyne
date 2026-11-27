@@ -1,12 +1,12 @@
 [package]
-name = "sigmaos_fyne"
+name = "sigmaos_fyne_gui"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Fyne Go material UI toolkit integration for SigmaOS"
+description = "SigmaOS Fyne — Go-based cross-platform GUI toolkit"
 
 [[bin]]
-name = "sigmaos-fyne"
+name = "fyne-gui"
 path = "src/main.rs"
 
 [lib]
