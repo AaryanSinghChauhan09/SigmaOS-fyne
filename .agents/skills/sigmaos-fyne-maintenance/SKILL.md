@@ -1,6 +1,6 @@
 ---
 name: sigmaos-fyne-maintenance
-description: Maintain SigmaOS-fyne (system): SigmaOS Fyne — Go-based cross-platform GUI toolkit
+description: "Maintain SigmaOS-fyne (system): SigmaOS Fyne — Go-based cross-platform GUI toolkit"
 ---
 
 # SigmaOS-fyne Maintenance & Parity Skill
