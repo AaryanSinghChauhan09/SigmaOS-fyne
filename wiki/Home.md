@@ -4,7 +4,7 @@ SigmaOS Fyne — Go-based cross-platform GUI toolkit
 
 ## Overview
 
-`SigmaOS-fyne` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-fyne` — SigmaOS Fyne — Go-based cross-platform GUI toolkit. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
