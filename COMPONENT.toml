@@ -3,6 +3,7 @@ name = "SigmaOS-fyne"
 version = "0.1.0"
 category = "gui-platform"
 description = "SigmaOS Fyne — Go-based cross-platform GUI toolkit"
+license = "GPL-3.0-or-later"
 
 [consolidation]
 status = "consolidated"
