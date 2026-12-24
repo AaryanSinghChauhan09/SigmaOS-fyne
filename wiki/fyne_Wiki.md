@@ -1,6 +1,6 @@
 # SigmaOS-fyne Component Wiki
 
-SigmaOS Fyne — Go-based cross-platform GUI toolkit
+Fyne — Go-based cross-platform GUI toolkit
 
 ## Overview
 

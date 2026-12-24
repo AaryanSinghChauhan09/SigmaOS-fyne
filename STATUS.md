@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS Fyne — Go-based cross-platform GUI toolkit
+- **Description:** Fyne — Go-based cross-platform GUI toolkit
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-fyne` · Version `0.1.0` · Kind `-fyne` · Category `gui-platform`
 - **Declared Maturity:** `Unspecified` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No

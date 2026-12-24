@@ -13,7 +13,7 @@ Use this skill whenever modifying `SigmaOS-fyne` code, tests, manifests, or docu
 |-------|-------|
 | **Name** | `SigmaOS-fyne` |
 | **Kebab** | `fyne` |
-| **Description** | SigmaOS Fyne — Go-based cross-platform GUI toolkit |
+| **Description** | Fyne — Go-based cross-platform GUI toolkit |
 | **Version** | 0.1.0 |
 | **Kind** | component |
 | **Category** | gui-platform |

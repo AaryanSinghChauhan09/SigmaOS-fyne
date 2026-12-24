@@ -2,7 +2,7 @@
 name = "SigmaOS-fyne"
 version = "0.1.0"
 category = "GUI Frameworks"
-description = "SigmaOS Fyne — Go-based cross-platform GUI toolkit"
+description = "Fyne — Go-based cross-platform GUI toolkit"
 language = "rust"
 license = "GPL-3.0-or-later"
 

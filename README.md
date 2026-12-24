@@ -1,6 +1,6 @@
 # SigmaOS-fyne
 
-- **Description:** SigmaOS Fyne — Go-based cross-platform GUI toolkit
+- **Description:** Fyne — Go-based cross-platform GUI toolkit
 - **Language:** Rust · **Maturity:** Consolidated
 - **Implementation:** Rust crate — 2 source file(s), ~384 non-empty LOC
 - **Tests:** inline/unit tests detected
